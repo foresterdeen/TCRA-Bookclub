@@ -1,14 +1,6 @@
-// Sign-in and sign-up pages, member and admin layout, footer and shared styling.
+// Sign-in and sign-up pages, and member and admin layout.
 (() => {
   const esc = v => String(v ?? '').replace(/[&<>"'`]/g, c => '&#' + c.charCodeAt(0) + ';');
-  const style = document.createElement('style');
-  style.textContent = `
-    #workspace .rounded-xl.border, #workspace .rounded-2xl.border { border-color: transparent; border-radius: 1.5rem; box-shadow: 0 1px 8px rgb(10 26 51 / .08); }
-    #workspace input:not([type=file]), #workspace select, #workspace textarea { border: 1px solid rgb(10 26 51 / .2); border-radius: 1rem; padding: .8rem 1rem; background: #fff; max-width: 100%; }
-    #workspace h1 { line-height: 1.2; }
-    #workspace button { min-height: 2.5rem; }`;
-  document.head.appendChild(style);
-
   const field = (id, type, label, extra = '') => `<label class="block text-sm font-semibold">${label}<input id="${id}" type="${type}" required ${extra} class="mt-1 w-full font-normal"/></label>`;
   const authPage = signup => `<section class="max-w-md mx-auto px-4 py-10"><h1 class="text-4xl font-bold text-navy-900 text-center">${signup ? 'Join the club' : 'Welcome back'}</h1>
     <p class="mt-2 mb-6 text-center">${signup ? 'Create your account to start reading with us.' : 'Sign in to continue reading.'}</p>
@@ -59,10 +51,5 @@
   renderAdminContent = () => state.view !== 'a-members' || !window.tcra ? admin() : `<h1 class="text-2xl font-bold text-navy-900">Members</h1>
     ${members ? members.map(n => `<div class="bg-white rounded-2xl border p-4">${esc(n)}</div>`).join('') : '<p>Could not load members. Check the database rules for member_data.</p>'}`;
 
-  const footer = document.getElementById('public-footer');
-  footer.className = 'bg-navy-900 text-white mt-auto text-center px-4 py-8 space-y-4';
-  footer.innerHTML = `<div class="flex flex-wrap justify-center gap-5">${[['about', 'About'], ['library', 'Library'], ['community', 'Community guidelines'], ['contact', 'Contact']].map(([v, t]) => `<button onclick="navigate('${v}')">${t}</button>`).join('')}</div>
-    <a href="https://www.facebook.com/share/g/1CxVj6vpt3/" target="_blank" rel="noopener" class="inline-block px-6 py-3 rounded-full bg-white text-navy-900 font-semibold">Join us on Facebook</a>
-    <div class="text-xs text-white/70">© 2026 The Creatives and Readers Academy</div>`;
   render();
 })();
