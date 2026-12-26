@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="manifest" href="manifest.json" />
   <title>TCRA Book Club — Read. Grow. Lead.</title>
+  <meta name="description" content="Read, grow and lead with TCRA Book Club, an initiative of The Creatives and Readers Academy." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TCRA Book Club" />
+  <meta property="og:description" content="Read, grow and lead with TCRA Book Club, an initiative of The Creatives and Readers Academy." />
+  <meta property="og:url" content="https://tcra-bookclub.onrender.com/" />
+  <meta property="og:image" content="https://tcra-bookclub.onrender.com/hero.jpg" />
   <link rel="icon" href="tcra-logo.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -43,7 +49,7 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Top Utility Bar -->
-  <div class="bg-navy-950 text-white text-xs py-2 px-4 sm:px-6 border-b border-gold-500/30">
+  <div class="hidden bg-navy-950 text-white text-xs py-2 px-4 sm:px-6 border-b border-gold-500/30">
     <div class="w-full lg:px-[9vw] flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-4">
         <span class="font-serif italic text-gold-300">Read. Grow. Lead.</span>
@@ -73,9 +79,9 @@
       <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-navy-900">
         <button onclick="navigate('home')" data-nav="home" class="pub-nav px-4 py-2 rounded-full">Home</button>
         <button onclick="navigate('about')" data-nav="about" class="pub-nav px-3 py-2 rounded-full inline-flex items-center gap-1">About</button>
-        <button onclick="navigate('library')" data-nav="library" class="pub-nav px-3 py-2 rounded-full">Library ▾</button>
-        <button onclick="navigate('collective')" data-nav="collective" class="pub-nav px-3 py-2 rounded-full">Collective Reading ▾</button>
-        <button onclick="navigate('community')" data-nav="community" class="pub-nav px-3 py-2 rounded-full">Community ▾</button>
+        <button onclick="navigate('library')" data-nav="library" class="pub-nav px-3 py-2 rounded-full">Library</button>
+        <button onclick="navigate('collective')" data-nav="collective" class="pub-nav px-3 py-2 rounded-full">Collective Reading</button>
+        <button onclick="navigate('community')" data-nav="community" class="pub-nav px-3 py-2 rounded-full">Community</button>
         <button onclick="navigate('contact')" data-nav="contact" class="pub-nav px-3 py-2 rounded-full">Contact</button>
       </nav>
 
@@ -321,7 +327,7 @@
           <img src="hero.jpg" alt="Two students reading in a library" class="w-full h-auto lg:object-cover lg:absolute lg:right-0 lg:top-0 lg:h-full lg:w-[52.2%] lg:object-left" />
           <div class="relative px-6 lg:px-0 lg:pl-[5.2vw] py-8 lg:h-full flex flex-col justify-center text-white">
             <h1 class="font-serif font-bold leading-[1.15] text-3xl lg:text-[max(36px,3.3vw)]">A community where<br class="hidden lg:block"> reading becomes a habit<br class="hidden lg:block"> <span class="text-gold-400">and ideas come alive.</span></h1>
-            <p class="mt-3 text-base lg:text-[max(15px,1.4vw)] max-w-xl">Discover books, build a consistent reading habit, share ideas and grow with a community of readers.</p>
+            <p class="mt-3 text-base lg:text-[max(15px,1.4vw)] max-w-xl">Discover books, build a consistent reading habit, share ideas and grow with a community of readers. An initiative of The Creatives and Readers Academy.</p>
             <div class="flex flex-wrap gap-4 mt-5">
               <button onclick="navigate('join')" class="px-10 py-3 rounded-full bg-gold-500 text-navy-950 font-semibold">Join the Club →</button>
               <button onclick="navigate('library')" class="px-8 py-3 rounded-full border-2 border-white text-white font-semibold">Explore the Library</button>
@@ -428,7 +434,13 @@
       return `<section class="max-w-4xl mx-auto px-4 py-12 space-y-4"><h1 class="font-serif text-3xl font-bold text-navy-900">Shared Community Reflections</h1>${pubRefs.map(r => `<div class="bg-white rounded-2xl p-6 border border-navy-900/10"><div class="font-serif font-bold text-navy-900">${r.bookTitle} <span class="text-xs font-sans font-normal text-charcoal/60">• ${r.date}</span></div><p class="text-sm text-charcoal/85 mt-2">${r.text}</p></div>`).join('')}</section>`;
     }
     function renderPublicContact() {
-      return `<section class="max-w-xl mx-auto px-4 py-12"><div class="bg-white rounded-2xl p-8 border border-navy-900/10"><h1 class="font-serif text-2xl font-bold text-navy-900 mb-4">Contact TCRA Book Club</h1><form onsubmit="event.preventDefault();toast('Enquiry sent.');" class="space-y-3"><input required placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" /><input type="email" required placeholder="Email" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" /><textarea required rows="4" placeholder="Message" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></textarea><button class="w-full py-2.5 rounded-lg bg-navy-900 text-gold-300 font-semibold text-sm">Send Message</button></form></div></section>`;
+      return `<section class="max-w-xl mx-auto px-4 py-12"><div class="bg-white rounded-2xl p-8 border border-navy-900/10"><h1 class="font-serif text-2xl font-bold text-navy-900 mb-4">Contact TCRA Book Club</h1><form onsubmit="sendEnquiry(event)" class="space-y-3"><input name="name" required maxlength="80" aria-label="Your name" placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" /><textarea name="message" required maxlength="2000" rows="4" aria-label="Message" placeholder="Message" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></textarea><button class="w-full py-3 rounded-full bg-navy-900 text-white font-semibold disabled:opacity-60">Continue to WhatsApp</button></form></div></section>`;
+    }
+    function sendEnquiry(e) {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const text = `Hello TCRA Book Club, my name is ${data.get('name').trim()}.\n\n${data.get('message').trim()}`;
+      location.href = 'https://wa.me/2348062120621?text=' + encodeURIComponent(text);
     }
     function renderPublicJoin() {
       return `<section class="max-w-md mx-auto px-4 py-12"><div class="bg-white rounded-2xl p-8 border border-navy-900/10"><h1 class="font-serif text-2xl font-bold text-navy-900">Join TCRA Book Club</h1><p class="text-xs text-charcoal/70 mt-1 mb-5">Instant access upon registration.</p><form onsubmit="event.preventDefault();state.member.name=document.getElementById('j-name').value.trim()||state.member.name;setRole('member');toast('Welcome, '+state.member.name+'!');" class="space-y-3"><input id="j-name" required value="${state.member.name}" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" /><input type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" /><button class="w-full py-2.5 rounded-lg bg-gold-500 text-navy-950 font-semibold text-sm">Create Account</button></form></div></section>`;
