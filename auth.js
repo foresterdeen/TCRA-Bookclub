@@ -2,7 +2,7 @@
   if (!TCRA.url || !TCRA.key || !window.supabase) return; // demo mode until configured
   const db = supabase.createClient(TCRA.url, TCRA.key);
   let user = null, isAdmin = false, ready = false, timer;
-  window.tcra = { db, user: () => user };
+  window.tcra = { db, user: () => user, isAdmin: () => isAdmin };
   const $ = id => document.getElementById(id);
   const fresh = () => ({ member: { ...seed.member, name: 'Reader', todayPages: 0, streakDays: 0, badgesEarned: 0, goalCompletion: 0, notifUnread: 0 }, reading: [], reflections: [] });
   const localSave = save, show = setRole;
