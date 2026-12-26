@@ -1,0 +1,3 @@
+{ "name": "TCRA Book Club", "short_name": "TCRA", "start_url": "./", "display": "standalone",
+  "background_color": "#F8F5EE", "theme_color": "#0A1A33",
+  "icons": [{ "src": "tcra-logo.png", "sizes": "any", "type": "image/png" }] }
