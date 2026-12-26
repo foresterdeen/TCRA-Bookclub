@@ -297,7 +297,7 @@
         <div class="lg:flex min-h-screen bg-white">
           <aside class="bg-navy-900 text-white p-3 lg:w-60 lg:shrink-0">
             <div class="flex items-center gap-3 pb-4"><img src="tcra-logo.png" alt="TCRA Logo" class="w-16 h-16 logo-ring" /><div class="font-bold leading-tight">TCRA<br>Book Club<div class="text-[11px] font-normal">Read. Grow. Lead.</div></div></div>
-            <nav class="flex lg:block gap-1 overflow-x-auto lg:space-y-1.5">
+            <nav class="grid grid-cols-3 text-xs lg:text-sm lg:block gap-1 lg:space-y-1.5">
               ${items.map(([id, icon, label]) => `<button onclick="navigate('${id}')" class="shrink-0 lg:w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm ${state.view === id ? 'bg-gold-500 text-navy-950 font-semibold' : 'hover:bg-white/10'}"><span>${icon}</span><span>${label}</span></button>`).join('')}
               <button onclick="setRole('public')" class="shrink-0 lg:w-full flex gap-3 px-3.5 py-2.5 text-sm lg:border-t lg:border-white/20">↪ Log Out</button>
             </nav>
@@ -474,7 +474,7 @@
                 <div class="text-xs uppercase text-charcoal/60 font-semibold">Reading Goal</div>
                 <div class="font-serif text-4xl font-bold text-navy-900 mt-1">${state.member.dailyTarget} Pages</div>
                 <div class="text-xs text-charcoal/65">Daily Target</div>
-                <button onclick="state.member.dailyTarget+=10;save();render();toast('Daily target updated.');" class="mt-3 w-full py-2 rounded-lg bg-navy-900 text-white text-xs font-semibold">Edit Goal (+10)</button>
+                <button onclick="const n=+prompt('Daily page target (1-500)',state.member.dailyTarget);if(n>=1&&n<=500){state.member.dailyTarget=Math.round(n);save();render();toast('Daily target updated.')}" class="mt-3 w-full py-2 rounded-lg bg-navy-900 text-white text-xs font-semibold">Edit Goal</button>
               </div>
             </div>
           </div>

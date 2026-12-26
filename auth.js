@@ -38,6 +38,7 @@
       : await db.auth.signInWithPassword(cred);
     if (error) return toast(error.message);
     if (!data.session) return toast('Check your email to confirm, then sign in.');
+    localStorage.setItem('tcraSeen', Date.now());
     start(data.session.user);
   };
   async function start(u) {
@@ -51,7 +52,26 @@
     Object.assign(state, d); isAdmin = !!adm.data; ready = true;
     if (window.tcraLoad) await tcraLoad();
     show('member');
+    const today = new Date().toDateString();
+    if (state.member.todayDate !== today) { state.member.todayDate = today; state.member.todayPages = 0; save(); render(); }
+    const left = state.member.dailyTarget - state.member.todayPages;
+    if (left > 0 && localStorage.getItem('tcraRemind') !== today) {
+      localStorage.setItem('tcraRemind', today);
+      const box = document.createElement('div');
+      box.style.cssText = 'position:fixed;inset:0;z-index:100;background:#0008;display:flex;align-items:center;justify-content:center;padding:24px';
+      box.innerHTML = `<div style="background:#fff;color:#12294D;border-radius:16px;padding:24px;max-width:320px;text-align:center"><h2 style="font-weight:700;font-size:20px">📖 Time to read</h2><p style="margin:12px 0">You have ${Number(left)} pages left to reach today's goal.</p><button style="background:#12294D;color:#fff;border-radius:99px;padding:10px 28px">Okay</button></div>`;
+      box.querySelector('button').onclick = () => box.remove();
+      document.body.appendChild(box);
+    }
   }
   state.role = 'public'; state.view = 'home'; Object.assign(state, fresh()); render();
-  db.auth.getSession().then(({ data }) => data.session && start(data.session.user));
+  const go = navigate;
+  navigate = view => go(view === 'join' && user ? 'm-dashboard' : view);
+  const week = 7 * 864e5, seen = +localStorage.getItem('tcraSeen');
+  db.auth.getSession().then(async ({ data }) => {
+    if (!data.session) return;
+    if (seen && Date.now() - seen > week) return db.auth.signOut();
+    localStorage.setItem('tcraSeen', Date.now());
+    start(data.session.user);
+  });
 })();
