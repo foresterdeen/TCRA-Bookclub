@@ -43,13 +43,35 @@
   if (load) window.tcraLoad = async () => {
     await load();
     if (!tcra.isAdmin()) return;
-    const { data, error } = await tcra.db.from('member_data').select('data');
-    members = error ? null : data.map(r => r.data?.member?.name || 'Reader');
+    const { data, error } = await tcra.db.rpc('list_member_names');
+    members = error ? null : data.map(r => r.name);
+    state.members = (members || []).map(name => ({ name })); // drives the overview count
     render();
   };
   const admin = renderAdminContent;
   renderAdminContent = () => state.view !== 'a-members' || !window.tcra ? admin() : `<h1 class="text-2xl font-bold text-navy-900">Members</h1>
-    ${members ? members.map(n => `<div class="bg-white rounded-2xl border p-4">${esc(n)}</div>`).join('') : '<p>Could not load members. Check the database rules for member_data.</p>'}`;
+    ${members ? members.map(n => `<div class="bg-white rounded-2xl border p-4">${esc(n)}</div>`).join('') : '<p>Could not load members. Run the list_member_names code in Supabase, then refresh.</p>'}`;
+
+  // Admins can approve or decline suggestions, and change the decision later.
+  window.setSuggestion = async (id, status) => {
+    const done = status === 'Approved' ? 'Approved for voting.' : 'Suggestion declined.';
+    if (!window.tcra) {
+      const s = state.collective.suggestions.find(x => x.id === id);
+      s.status = status; save(); render(); return toast(done);
+    }
+    const { data, error } = await tcra.db.from('suggestions').update({ status }).eq('id', id).select('id');
+    if (error || !data.length) return toast('Not saved. Check the database rules for suggestions.');
+    toast(done);
+    await window.tcraLoad();
+  };
+  const adminView = renderAdminContent;
+  renderAdminContent = () => {
+    if (state.view !== 'a-collective') return adminView();
+    const button = (s, status, label, look) => s.status === status ? '' : `<button onclick="setSuggestion(${Number(s.id)}, '${status}')" class="px-4 py-2 rounded-full text-sm font-semibold ${look}">${label}</button>`;
+    return `<h1 class="font-serif text-2xl font-bold text-navy-900">Collective Suggestions</h1><div class="space-y-3">${state.collective.suggestions.map(s => `<div class="bg-white rounded-2xl p-4 border flex flex-wrap items-center justify-between gap-3">
+      <div><div class="font-serif font-bold">${s.title}</div><div class="text-xs text-charcoal/70">${s.author} • ${s.status} • ${s.votes} votes</div></div>
+      <div class="flex gap-2">${button(s, 'Approved', 'Approve', 'bg-gold-500 text-navy-950')}${button(s, 'Declined', 'Decline', 'border border-navy-900/30 text-navy-900')}</div></div>`).join('')}</div>`;
+  };
 
   render();
 })();
