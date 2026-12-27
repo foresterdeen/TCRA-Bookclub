@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json" />
+  <title>TCRA Book Club — Read. Grow. Lead.</title>
+  <meta name="description" content="Read, grow and lead with TCRA Book Club, an initiative of The Creatives and Readers Academy." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TCRA Book Club" />
+  <meta property="og:description" content="Read, grow and lead with TCRA Book Club, an initiative of The Creatives and Readers Academy." />
+  <meta property="og:url" content="https://tcra-bookclub.onrender.com/" />
+  <meta property="og:image" content="https://tcra-bookclub.onrender.com/hero.jpg" />
+  <link rel="icon" href="tcra-logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#06101E', 900: '#0A1A33', 800: '#12294D', 700: '#1E3E70' },
+            gold: { 100: '#FDF5DE', 300: '#F3D27A', 400: '#E7BE4C', 500: '#D4A520', 600: '#A97F10' },
+            cream: '#F8F5EE',
+            charcoal: '#1E242B'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F8F5EE; color: #1E242B; }
+    h1, h2, h3, .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+    .logo-ring { object-fit: cover; border-radius: 9999px; border: 2px solid #D4A520; background: #000; }
+    .hero-diagonal {
+      background: linear-gradient(104deg, #0A1A33 0%, #0A1A33 52%, #D4A520 52%, #D4A520 54.2%, transparent 54.2%);
+    }
+    @media (max-width: 1023px) {
+      .hero-diagonal { background: #0A1A33; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Utility Bar -->
+  <div class="hidden bg-navy-950 text-white text-xs py-2 px-4 sm:px-6 border-b border-gold-500/30">
+    <div class="w-full lg:px-[9vw] flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="font-serif italic text-gold-300">Read. Grow. Lead.</span>
+        <span class="hidden sm:inline text-white/40">|</span>
+        <span class="hidden sm:inline text-white/80">A TCRA Initiative for a Reading, Creative and Informed Community</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="text-white/60 mr-1">Workspace:</span>
+        <button onclick="setRole('public')" id="role-public" class="px-2.5 py-0.5 rounded font-medium">Public</button>
+        <button onclick="setRole('member')" id="role-member" class="px-2.5 py-0.5 rounded font-medium">Member</button>
+        <button onclick="setRole('admin')" id="role-admin" class="px-2.5 py-0.5 rounded font-medium">Admin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Public Top Header (shown in public mode) -->
+  <header id="public-header" class="bg-white border-b border-navy-900/10 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <a href="#" onclick="navigate('home'); return false;" class="flex items-center gap-3 shrink-0">
+        <img src="tcra-logo.png" alt="TCRA Logo" class="w-14 h-14 logo-ring" />
+        <div class="leading-tight border-l-2 border-gold-500 pl-3">
+          <div class="font-serif text-xl font-bold text-navy-900">TCRA Book Club</div>
+          <div class="font-serif italic text-xs text-charcoal/80">Read. Grow. Lead.</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-navy-900">
+        <button onclick="navigate('home')" data-nav="home" class="pub-nav px-4 py-2 rounded-full">Home</button>
+        <button onclick="navigate('about')" data-nav="about" class="pub-nav px-3 py-2 rounded-full inline-flex items-center gap-1">About</button>
+        <button onclick="navigate('library')" data-nav="library" class="pub-nav px-3 py-2 rounded-full">Library</button>
+        <button onclick="navigate('collective')" data-nav="collective" class="pub-nav px-3 py-2 rounded-full">Collective Reading</button>
+        <button onclick="navigate('community')" data-nav="community" class="pub-nav px-3 py-2 rounded-full">Community</button>
+        <button onclick="navigate('contact')" data-nav="contact" class="pub-nav px-3 py-2 rounded-full">Contact</button>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="openSearchModal()" class="p-2.5 rounded-full hover:bg-cream text-navy-900" title="Search Library" aria-label="Search">🔍</button>
+        <button onclick="navigate('join')" class="px-5 py-2.5 rounded-full bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-sm shadow-sm inline-flex items-center gap-2">
+          <span>👤</span><span>Join Now</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div id="workspace" class="flex-1 w-full"></div>
+
+  <!-- Public Footer -->
+  <footer id="public-footer" class="bg-navy-900 text-white border-t-4 border-gold-500 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img src="tcra-logo.png" alt="TCRA Logo" class="w-12 h-12 logo-ring" />
+        <div class="leading-tight">
+          <div class="font-serif text-lg font-bold">TCRA Book Club</div>
+          <div class="font-serif italic text-xs text-gold-300">Read. Grow. Lead.</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-sm text-white/90">
+        <button onclick="navigate('about')" class="hover:text-gold-300">About</button>
+        <span class="text-gold-500">|</span>
+        <button onclick="navigate('library')" class="hover:text-gold-300">Library</button>
+        <span class="text-gold-500">|</span>
+        <button onclick="navigate('community')" class="hover:text-gold-300">Community Guidelines</button>
+        <span class="text-gold-500">|</span>
+        <button onclick="navigate('contact')" class="hover:text-gold-300">Contact</button>
+      </div>
+      <div class="flex gap-3"><a href="https://www.facebook.com/share/g/1CxVj6vpt3/" target="_blank" rel="noopener" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white text-navy-900 font-bold flex items-center justify-center">f</a></div>
+      <div class="text-xs text-white/75 text-center md:text-right">
+        &copy; 2026 The Creatives and Readers Academy
+      </div>
+    </div>
+  </footer>
+
+  <!-- Book Detail Modal -->
+  <div id="book-modal" class="fixed inset-0 z-50 hidden bg-black/60 items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-navy-900/10 relative">
+      <button onclick="closeBookModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-cream hover:bg-navy-900 hover:text-white font-bold">✕</button>
+      <div id="book-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Quick Search Modal -->
+  <div id="search-modal" class="fixed inset-0 z-50 hidden bg-black/60 items-start justify-center pt-20 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-navy-900/10">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-serif text-lg font-bold text-navy-900">Search Book Library</h3>
+        <button onclick="closeSearchModal()" class="text-sm text-charcoal/60 hover:text-navy-900">Close</button>
+      </div>
+      <input id="quick-search-input" oninput="renderQuickSearch()" placeholder="Search by title or author..." class="w-full px-4 py-2.5 rounded-xl border border-navy-900/20 text-sm mb-3" />
+      <div id="quick-search-results" class="space-y-2 max-h-64 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-navy-900 text-white border border-gold-500 px-4 py-3 rounded-xl shadow-xl text-sm"></div>
+
+  <script>
+    const KEY = 'tcra_book_club_v3';
+    const seed = {
+      role: 'public',
+      view: 'home',
+      memberTab: 'currently',
+      libraryGenre: 'All',
+      libraryQuery: '',
+      settings: {
+        tagline: 'Read. Grow. Lead.',
+        mission: 'To cultivate a consistent reading culture while empowering individuals to think critically, develop their creativity, express ideas confidently, and grow through shared learning and meaningful engagement with books.'
+      },
+      member: {
+        name: 'Muyideen',
+        dailyTarget: 40,
+        todayPages: 30,
+        streakDays: 7,
+        badgesEarned: 12,
+        goalCompletion: 75,
+        notifUnread: 2
+      },
+      books: [
+        { id: 1, title: 'The Alchemist', author: 'Paulo Coelho', genre: 'Fiction', year: 1988, pages: 208, color: '#C98A1E', desc: 'A shepherd boy’s journey to discover his personal legend across desert landscapes.', linkLabel: 'External Link', linkUrl: 'https://openlibrary.org' },
+        { id: 2, title: 'Things Fall Apart', author: 'Chinua Achebe', genre: 'Fiction', year: 1958, pages: 209, color: '#8A2B17', desc: 'A landmark novel chronicling pre-colonial Igbo society and the arrival of colonial change.', linkLabel: 'Read Online', linkUrl: 'https://openlibrary.org' },
+        { id: 3, title: 'Purple Hibiscus', author: 'Chimamanda Adichie', genre: 'Fiction', year: 2003, pages: 307, color: '#4B2354', desc: 'A coming-of-age story exploring family, faith, and quiet courage in Nigeria.', linkLabel: 'External Link', linkUrl: 'https://openlibrary.org' },
+        { id: 4, title: 'Atomic Habits', author: 'James Clear', genre: 'Personal Development', year: 2018, pages: 320, color: '#C79B3B', desc: 'Practical systems for building small daily habits that compound over time.', linkLabel: 'Purchase', linkUrl: 'https://jamesclear.com/atomic-habits' },
+        { id: 5, title: 'Thinking, Fast and Slow', author: 'Daniel Kahneman', genre: 'Science', year: 2011, pages: 499, color: '#1E3E70', desc: 'An exploration of the two systems that drive how we think and make decisions.', linkLabel: 'External Link', linkUrl: 'https://openlibrary.org' },
+        { id: 6, title: 'Sapiens', author: 'Yuval Noah Harari', genre: 'History', year: 2011, pages: 443, color: '#0A1A33', desc: 'A sweeping history of humankind from early foraging bands to modern societies.', linkLabel: 'External Link', linkUrl: 'https://openlibrary.org' }
+      ],
+      reading: [
+        { bookId: 1, started: 'Nov 20, 2026', pagesRead: 120, status: 'Reading', milestone: 'Reach 75%' },
+        { bookId: 4, started: 'Nov 15, 2026', pagesRead: 150, status: 'Reading', milestone: 'Complete Book' },
+        { bookId: 2, started: 'Oct 02, 2026', pagesRead: 209, status: 'Completed', milestone: 'Finished' }
+      ],
+      collective: {
+        currentBookId: 1,
+        window: 'Nov 30 – Dec 14, 2026',
+        milestones: [
+          { week: 'Milestone 1', label: 'Part I: Omens & Departure', done: true },
+          { week: 'Milestone 2', label: 'Part II: The Desert & The Alchemist', done: false },
+          { week: 'Milestone 3', label: 'Final Reflection & Group Wrap-Up', done: false }
+        ],
+        suggestions: [
+          { id: 1, title: 'Atomic Habits', author: 'James Clear', status: 'Approved', votes: 24, by: 'Grace Bello' },
+          { id: 2, title: 'Purple Hibiscus', author: 'Chimamanda Adichie', status: 'Approved', votes: 19, by: 'Chidi Eze' },
+          { id: 3, title: 'Deep Work', author: 'Cal Newport', status: 'Pending', votes: 0, by: 'Amina Okafor' }
+        ]
+      },
+      reflections: [
+        { id: 1, bookTitle: 'The Alchemist', visibility: 'Public', date: 'Dec 12, 2026', text: 'Listening to your own heart matters most when external noise gets loud.', comments: ['So true — chapter 2 really stayed with me.'] },
+        { id: 2, bookTitle: 'Atomic Habits', visibility: 'Private', date: 'Dec 18, 2026', text: 'Private note: pair evening reading with 10 minutes of reflection before sleep.', comments: [] }
+      ],
+      badges: [
+        { name: 'First Book', desc: 'Started your first book', earned: true },
+        { name: '7-Day Streak', desc: 'Logged reading 7 days straight', earned: true },
+        { name: 'Goal Reached', desc: 'Hit your daily reading target', earned: true },
+        { name: 'Collective Reader', desc: 'Joined a group reading cycle', earned: false }
+      ],
+      members: [
+        { name: 'Muyideen', role: 'Member', joined: '2026-11-12' },
+        { name: 'Grace Bello', role: 'Book Club Admin', joined: '2026-10-15' },
+        { name: 'David Adeyemi', role: 'Moderator', joined: '2026-10-28' }
+      ]
+    };
+
+    let state = (() => {
+      try { return JSON.parse(localStorage.getItem(KEY)) || structuredClone(seed); }
+      catch { return structuredClone(seed); }
+    })();
+    function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    const defaultViews = { public: 'home', member: 'm-dashboard', admin: 'a-overview' };
+    function setRole(role) {
+      state.role = role;
+      state.view = defaultViews[role];
+      save(); render();
+    }
+    function navigate(view) {
+      state.view = view;
+      save(); render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function coverHTML(book, cls = 'h-48 w-full') {
+      const n = { 'The Alchemist': 'data:image/jpeg;base64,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', 'Things Fall Apart': 'data:image/jpeg;base64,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', 'Purple Hibiscus': 'data:image/jpeg;base64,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', 'Atomic Habits': 'data:image/jpeg;base64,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' }[book.title];
+      if (n) return `<img src="${n}" alt="${book.title} cover" class="${cls} object-cover rounded-md shadow-md shrink-0" />`;
+      return `<div class="${cls} rounded-xl shadow-md p-4 flex flex-col justify-between text-white border border-gold-500/40 shrink-0" style="background:linear-gradient(150deg,${book.color} 0%,#06101E 100%)">
+        <span class="text-[10px] uppercase tracking-widest text-gold-300 font-semibold">${book.genre}</span>
+        <div class="font-serif font-bold text-lg leading-tight">${book.title}</div>
+        <div class="text-xs text-white/80">${book.author}</div>
+      </div>`;
+    }
+
+    function render() {
+      ['public', 'member', 'admin'].forEach(r => {
+        const el = document.getElementById('role-' + r);
+        el.className = state.role === r
+          ? 'px-2.5 py-0.5 rounded font-semibold bg-gold-500 text-navy-950'
+          : 'px-2.5 py-0.5 rounded font-medium text-white/75 hover:text-white';
+      });
+
+      const isPublic = state.role === 'public';
+      document.getElementById('public-header').classList.toggle('hidden', !isPublic);
+      document.getElementById('public-footer').classList.toggle('hidden', !isPublic);
+
+      document.querySelectorAll('.pub-nav').forEach(btn => {
+        const active = btn.dataset.nav === state.view;
+        btn.className = active
+          ? 'pub-nav px-4 py-2 rounded-full bg-navy-900 text-white border-b-2 border-gold-500 font-semibold'
+          : 'pub-nav px-3 py-2 rounded-full text-navy-900 hover:bg-cream';
+      });
+
+      const ws = document.getElementById('workspace');
+      if (state.role === 'public') {
+        ws.innerHTML = renderPublicView();
+      } else if (state.role === 'member') {
+        ws.innerHTML = renderSidebarShell('member', [
+          ['m-dashboard', '🏠', 'Dashboard'],
+          ['m-reading', '📖', 'My Reading'],
+          ['m-collective', '👥', 'Collective Reading'],
+          ['m-library', '📚', 'Book Library'],
+          ['m-reflections', '✏️', 'Reflections'],
+          ['m-achievements', '🏆', 'Achievements'],
+          ['m-profile', '👤', 'My Profile']
+        ], renderMemberContent());
+      } else {
+        ws.innerHTML = renderSidebarShell('admin', [
+          ['a-overview', '📊', 'Overview'],
+          ['a-books', '📚', 'Book Management'],
+          ['a-collective', '🗓️', 'Collective Mgmt'],
+          ['a-members', '👥', 'Members'],
+          ['a-settings', '⚙️', 'Website Settings']
+        ], renderAdminContent());
+      }
+    }
+
+    function banner(t, sub, img) {
+      return `<div class="relative overflow-hidden rounded-xl bg-navy-900 text-white border-b-4 border-gold-500 p-6 min-h-[120px]"><img src="${img}.jpg" alt="" class="absolute right-0 top-0 h-full w-1/2 object-cover opacity-40 sm:opacity-100" style="mask-image:linear-gradient(90deg,transparent,#000 40%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%)" /><div class="relative"><h1 class="font-sans text-2xl sm:text-3xl font-bold" style="font-family:Inter,sans-serif">${t}</h1><p class="text-sm mt-1 max-w-sm">${sub}</p></div></div>`;
+    }
+    function renderSidebarShell(kind, items, body) {
+      if (kind === 'member') items = [...items.slice(0,6), ['m-community','💬','Community'], ['m-notifications','🔔','Notifications'], items[6]];
+      return `
+        <div class="lg:flex min-h-screen bg-white">
+          <aside class="bg-navy-900 text-white p-3 lg:w-60 lg:shrink-0">
+            <div class="flex items-center gap-3 pb-4"><img src="tcra-logo.png" alt="TCRA Logo" class="w-16 h-16 logo-ring" /><div class="font-bold leading-tight">TCRA<br>Book Club<div class="text-[11px] font-normal">Read. Grow. Lead.</div></div></div>
+            <nav class="grid grid-cols-3 text-xs lg:text-sm lg:block gap-1 lg:space-y-1.5">
+              ${items.map(([id, icon, label]) => `<button onclick="navigate('${id}')" class="shrink-0 lg:w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm ${state.view === id ? 'bg-gold-500 text-navy-950 font-semibold' : 'hover:bg-white/10'}"><span>${icon}</span><span>${label}</span></button>`).join('')}
+              <button onclick="setRole('public')" class="shrink-0 lg:w-full flex gap-3 px-3.5 py-2.5 text-sm lg:border-t lg:border-white/20">↪ Log Out</button>
+            </nav>
+          </aside>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-end items-center gap-4 px-6 h-14">
+              <button onclick="navigate('${kind === 'member' ? 'm-notifications' : 'a-overview'}')" aria-label="Notifications">🔔</button>
+              <span class="w-9 h-9 rounded-full bg-gold-500 text-navy-950 font-bold flex items-center justify-center">${kind === 'member' ? state.member.name[0] : 'A'}</span>
+            </div>
+            <section class="px-3 sm:px-5 pb-8 space-y-5">${body}</section>
+          </div>
+        </div>`;
+    }
+
+    function renderPublicView() {
+      if (state.view === 'library') return renderPublicLibrary();
+      if (state.view === 'collective') return renderPublicCollective();
+      if (state.view === 'about' || state.view === 'how-it-works') return renderPublicAbout();
+      if (state.view === 'community') return renderPublicCommunity();
+      if (state.view === 'contact') return renderPublicContact();
+      if (state.view === 'join') return renderPublicJoin();
+
+      // Home (Editorial Mockup Alignment)
+      return `
+        <section class="bg-navy-900 border-b-4 border-gold-500 relative overflow-hidden lg:h-[24.1vw] lg:min-h-[370px]">
+          <img src="hero.jpg" alt="Two students reading in a library" class="w-full h-auto lg:object-cover lg:absolute lg:right-0 lg:top-0 lg:h-full lg:w-[52.2%] lg:object-left" />
+          <div class="relative px-6 lg:px-0 lg:pl-[5.2vw] py-8 lg:h-full flex flex-col justify-center text-white">
+            <h1 class="font-serif font-bold leading-[1.15] text-3xl lg:text-[max(36px,3.3vw)]">A community where<br class="hidden lg:block"> reading becomes a habit<br class="hidden lg:block"> <span class="text-gold-400">and ideas come alive.</span></h1>
+            <p class="mt-3 text-base lg:text-[max(15px,1.4vw)] max-w-xl">Discover books, build a consistent reading habit, share ideas and grow with a community of readers. An initiative of The Creatives and Readers Academy.</p>
+            <div class="flex flex-wrap gap-4 mt-5">
+              <button onclick="navigate('join')" class="px-10 py-3 rounded-full bg-gold-500 text-navy-950 font-semibold">Join the Club →</button>
+              <button onclick="navigate('library')" class="px-8 py-3 rounded-full border-2 border-white text-white font-semibold">Explore the Library</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4-Pillar Strip -->
+        <section class="bg-white border-b border-navy-900/10">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 py-9 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center divide-y lg:divide-y-0 lg:divide-x divide-gold-500/40">
+            <div class="px-3"><div class="w-12 h-12 mx-auto rounded-full bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-2">📖</div><div class="font-serif font-bold text-navy-900">Read Consistently</div><div class="text-xs text-charcoal/70">Build your reading habit.</div></div>
+            <div class="px-3 pt-4 lg:pt-0"><div class="w-12 h-12 mx-auto rounded-full bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-2">👥</div><div class="font-serif font-bold text-navy-900">Read Together</div><div class="text-xs text-charcoal/70">Join collective reading.</div></div>
+            <div class="px-3 pt-4 lg:pt-0"><div class="w-12 h-12 mx-auto rounded-full bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-2">💡</div><div class="font-serif font-bold text-navy-900">Share Ideas</div><div class="text-xs text-charcoal/70">Reflect and learn.</div></div>
+            <div class="px-3 pt-4 lg:pt-0"><div class="w-12 h-12 mx-auto rounded-full bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-2">🏆</div><div class="font-serif font-bold text-navy-900">Celebrate Growth</div><div class="text-xs text-charcoal/70">Earn achievements.</div></div>
+          </div>
+        </section>
+
+        <!-- Split Banners -->
+        <section class="bg-white p-2 grid grid-cols-1 lg:grid-cols-[872fr_656fr] gap-2">
+          <div class="rounded-lg min-h-[235px] p-6 lg:pl-11 flex flex-col justify-center items-start bg-white bg-right bg-no-repeat" style="background-image:linear-gradient(90deg,#fff 40%,transparent 55%),url(library.jpg);background-size:100% 100%,60% 100%">
+            <h2 class="font-serif text-3xl lg:text-4xl font-bold text-navy-900 leading-tight">Discover the<br>Book Library</h2>
+            <p class="text-sm mt-2 max-w-[260px]">Find your next book and explore legitimate reading options across different genres.</p>
+            <button onclick="navigate('library')" class="mt-4 px-7 py-2.5 rounded-full bg-navy-900 text-white text-sm font-semibold">Browse Library →</button>
+          </div>
+          <div class="bg-gold-100 rounded-lg p-8 flex flex-col sm:flex-row items-center justify-between gap-5">
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-navy-900">Be Part of Something Greater</h2>
+              <p class="text-sm mt-2">Your reading journey can start with one book.<br>Join TCRA Book Club today!</p>
+              <button onclick="navigate('join')" class="mt-4 px-10 py-3 rounded-full bg-navy-900 text-white font-semibold">Create Your Account →</button>
+            </div>
+            <div class="font-serif italic font-bold text-4xl lg:text-5xl text-navy-900 leading-none border-l border-gold-500 pl-5 -rotate-3 underline decoration-gold-500">Read.<br>Grow.<br>Lead.</div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPublicLibrary() {
+      const genres = ['All', 'Fiction', 'Personal Development', 'Science', 'History'];
+      const filtered = state.books.filter(b =>
+        (state.libraryGenre === 'All' || b.genre === state.libraryGenre) &&
+        (!state.libraryQuery || (b.title + b.author).toLowerCase().includes(state.libraryQuery.toLowerCase()))
+      );
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+          ${banner('Explore the Library','Discover books across different genres.','b-lib')}
+          <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+            <input id="lib-q" value="${state.libraryQuery}" oninput="state.libraryQuery=this.value;render();document.getElementById('lib-q').focus();document.getElementById('lib-q').setSelectionRange(99,99);" placeholder="Search books or authors..." class="px-4 py-2.5 rounded-xl border border-navy-900/20 bg-white text-sm sm:w-80" />
+            <div class="flex flex-wrap gap-2">
+              ${genres.map(g => `<button onclick="state.libraryGenre='${g}';render();" class="px-4 py-1.5 rounded-full text-xs font-semibold ${state.libraryGenre === g ? 'bg-navy-900 text-white' : 'bg-white text-navy-900 border border-navy-900/15'}">${g}</button>`).join('')}
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${filtered.map(b => `
+              <div class="bg-white rounded-2xl p-4 border border-navy-900/10 shadow-sm flex flex-col">
+                ${coverHTML(b)}
+                <h3 class="font-serif text-lg font-bold text-navy-900 mt-4">${b.title}</h3>
+                <p class="text-xs text-charcoal/65 mb-3">${b.author} • ${b.pages} pages</p>
+                <div class="mt-auto flex gap-2">
+                  <button onclick="openBookModal(${b.id})" class="flex-1 py-2 rounded-lg bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800">View Details →</button>
+                  <button onclick="addToList(${b.id})" class="px-3 py-2 rounded-lg border border-gold-500 text-navy-900 text-xs font-semibold">+ List</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPublicCollective() {
+      const book = state.books.find(b => b.id === state.collective.currentBookId) || state.books[0];
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+          ${banner('Collective Reading','Read together, exchange ideas and grow.','b-coll')}
+          <span class="inline-block px-4 py-1.5 rounded-full bg-emerald-700 text-white text-sm font-semibold">Currently Reading</span>
+          <div class="flex gap-5">${coverHTML(book,'h-36 w-28')}<div><h2 class="text-xl font-bold text-navy-900">${book.title}</h2><p class="text-sm">${book.author} • ${state.collective.window}</p><p class="text-sm mt-3">Explore the book, follow milestones and contribute reflections.</p><button onclick="openBookModal(${book.id})" class="mt-3 px-5 py-2 rounded-full bg-navy-900 text-white text-sm font-semibold">View Programme →</button></div></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl p-6 border border-navy-900/10 space-y-3">
+              <h2 class="font-serif text-xl font-bold text-navy-900">Book Voting</h2>
+              ${state.collective.suggestions.filter(s => s.status === 'Approved').map(s => `
+                <div class="flex items-center justify-between p-3.5 rounded-xl bg-cream border border-navy-900/10">
+                  <div><div class="font-serif font-bold text-navy-900">${s.title}</div><div class="text-xs text-charcoal/65">${s.author}</div></div>
+                  <button onclick="voteBook(${s.id})" class="px-3.5 py-1.5 rounded-lg bg-navy-900 text-gold-300 text-xs font-semibold">Vote (${s.votes})</button>
+                </div>
+              `).join('')}
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-navy-900/10">
+              <h2 class="font-serif text-xl font-bold text-navy-900 mb-3">Suggest a Book</h2>
+              <form onsubmit="suggestBook(event)" class="space-y-3">
+                <input id="pub-sug-title" required placeholder="Book Title" class="w-full px-3.5 py-2.5 rounded-xl border border-navy-900/20 text-sm" />
+                <input id="pub-sug-author" required placeholder="Author" class="w-full px-3.5 py-2.5 rounded-xl border border-navy-900/20 text-sm" />
+                <button class="w-full py-2.5 rounded-lg bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800">Submit Suggestion →</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPublicAbout() {
+      return `<section class="max-w-4xl mx-auto px-4 py-12"><div class="bg-white rounded-2xl p-8 border border-navy-900/10 space-y-4"><div class="flex items-center gap-4"><img src="tcra-logo.png" class="w-16 h-16 logo-ring" /><div><h1 class="font-serif text-3xl font-bold text-navy-900">About TCRA Book Club</h1><p class="text-xs text-gold-600 font-semibold">${state.settings.tagline}</p></div></div><p class="text-sm text-charcoal/85 leading-relaxed">${state.settings.mission}</p></div></section>`;
+    }
+    function renderPublicCommunity() {
+      const pubRefs = state.reflections.filter(r => r.visibility === 'Public');
+      return `<section class="max-w-4xl mx-auto px-4 py-12 space-y-4"><h1 class="font-serif text-3xl font-bold text-navy-900">Shared Community Reflections</h1>${pubRefs.map(r => `<div class="bg-white rounded-2xl p-6 border border-navy-900/10"><div class="font-serif font-bold text-navy-900">${r.bookTitle} <span class="text-xs font-sans font-normal text-charcoal/60">• ${r.date}</span></div><p class="text-sm text-charcoal/85 mt-2">${r.text}</p></div>`).join('')}</section>`;
+    }
+    function renderPublicContact() {
+      return `<section class="max-w-xl mx-auto px-4 py-12"><div class="bg-white rounded-2xl p-8 border border-navy-900/10"><h1 class="font-serif text-2xl font-bold text-navy-900 mb-4">Contact TCRA Book Club</h1><form onsubmit="sendEnquiry(event)" class="space-y-3"><input name="name" required maxlength="80" aria-label="Your name" placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" /><textarea name="message" required maxlength="2000" rows="4" aria-label="Message" placeholder="Message" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></textarea><button class="w-full py-3 rounded-full bg-navy-900 text-white font-semibold disabled:opacity-60">Continue to WhatsApp</button></form></div></section>`;
+    }
+    function sendEnquiry(e) {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const text = `Hello TCRA Book Club, my name is ${data.get('name').trim()}.\n\n${data.get('message').trim()}`;
+      location.href = 'https://wa.me/2348062120621?text=' + encodeURIComponent(text);
+    }
+    function renderPublicJoin() {
+      return `<section class="max-w-md mx-auto px-4 py-12"><div class="bg-white rounded-2xl p-8 border border-navy-900/10"><h1 class="font-serif text-2xl font-bold text-navy-900">Join TCRA Book Club</h1><p class="text-xs text-charcoal/70 mt-1 mb-5">Instant access upon registration.</p><form onsubmit="event.preventDefault();state.member.name=document.getElementById('j-name').value.trim()||state.member.name;setRole('member');toast('Welcome, '+state.member.name+'!');" class="space-y-3"><input id="j-name" required value="${state.member.name}" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" /><input type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border text-sm" /><button class="w-full py-2.5 rounded-lg bg-gold-500 text-navy-950 font-semibold text-sm">Create Account</button></form></div></section>`;
+    }
+
+    function renderMemberContent() {
+      if (state.view === 'm-reading') {
+        const list = state.reading.filter(r => state.memberTab === 'completed' ? r.status === 'Completed' : r.status !== 'Completed');
+        return `
+          ${banner('My Reading','Manage your books, goals and progress.','b-read')}
+          <div class="flex gap-2">
+            <button onclick="state.memberTab='currently';render();" class="px-5 py-2 rounded-full text-sm font-semibold ${state.memberTab==='currently'?'bg-navy-900 text-white':'bg-white text-navy-900'}">Currently Reading</button>
+            <button onclick="state.memberTab='completed';render();" class="px-5 py-2 rounded-full text-sm font-semibold ${state.memberTab==='completed'?'bg-navy-900 text-white':'bg-white text-navy-900'}">Completed</button>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-8 space-y-4">
+              ${list.map(item => {
+                const b = state.books.find(x => x.id === item.bookId) || state.books[0];
+                const pct = Math.min(100, Math.round((item.pagesRead / b.pages) * 100));
+                return `<div class="bg-white rounded-2xl p-4 border border-navy-900/10 flex gap-4 items-center">
+                  ${coverHTML(b, 'h-28 w-20')}
+                  <div class="flex-1">
+                    <div class="font-serif text-lg font-bold text-navy-900">${b.title}</div>
+                    <div class="text-xs text-charcoal/65">${b.author} • Started ${item.started}</div>
+                    <div class="text-xs text-charcoal/80 mt-2">${item.pagesRead} / ${b.pages} pages (${pct}%)</div>
+                    <div class="h-2 bg-cream rounded-full overflow-hidden mt-1 mb-3"><div class="h-full bg-emerald-600" style="width:${pct}%"></div></div>
+                    <div class="flex gap-2">
+                      <button onclick="logProgress(${b.id},15)" class="px-3.5 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-semibold">Update Progress (+15)</button>
+                      <button onclick="completeBook(${b.id})" class="px-3.5 py-1.5 rounded-lg border border-navy-900/20 text-xs font-medium">Mark as Completed</button>
+                    </div>
+                  </div>
+                </div>`;
+              }).join('')}
+              <button onclick="navigate('m-library')" class="px-6 py-2 rounded-full bg-navy-900 text-white text-sm font-semibold">+ Add a Book</button>
+            </div>
+            <div class="lg:col-span-4 space-y-4">
+              <div class="bg-white rounded-2xl p-5 border border-navy-900/10 text-center">
+                <div class="text-xs uppercase text-charcoal/60 font-semibold">Reading Goal</div>
+                <div class="font-serif text-4xl font-bold text-navy-900 mt-1">${state.member.dailyTarget} Pages</div>
+                <div class="text-xs text-charcoal/65">Daily Target</div>
+                <button onclick="const n=+prompt('Daily page target (1-500)',state.member.dailyTarget);if(n>=1&&n<=500){state.member.dailyTarget=Math.round(n);save();render();toast('Daily target updated.')}" class="mt-3 w-full py-2 rounded-lg bg-navy-900 text-white text-xs font-semibold">Edit Goal</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      if (state.view === 'm-community') return renderPublicCommunity();
+      if (state.view === 'm-notifications') return `<h1 class="text-2xl font-bold text-navy-900">Notifications</h1><p class="p-4 rounded-xl bg-cream">Collective reading: ${state.collective.window}</p>`;
+      if (state.view === 'm-library') return renderPublicLibrary();
+      if (state.view === 'm-collective') return renderPublicCollective();
+      if (state.view === 'm-reflections') {
+        return `
+          <div class="bg-white rounded-2xl p-6 border border-navy-900/10">
+            <h1 class="font-serif text-2xl font-bold text-navy-900 mb-3">Reflections</h1>
+            <form onsubmit="addReflection(event)" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <select id="r-book" class="px-3 py-2 rounded-xl border text-sm">${state.books.map(b => `<option>${b.title}</option>`).join('')}</select>
+                <select id="r-vis" class="px-3 py-2 rounded-xl border text-sm"><option value="Public">Public (Shared)</option><option value="Private">Private (Only Me)</option></select>
+              </div>
+              <textarea id="r-text" required rows="3" placeholder="Write your reflection..." class="w-full px-3 py-2 rounded-xl border text-sm"></textarea>
+              <button class="px-5 py-2 rounded-lg bg-navy-900 text-gold-300 text-sm font-semibold">Save Reflection</button>
+            </form>
+          </div>
+          <div class="space-y-3">${state.reflections.map(r => `<div class="bg-white rounded-2xl p-5 border border-navy-900/10"><div class="flex justify-between text-xs mb-1"><strong class="font-serif text-base text-navy-900">${r.bookTitle}</strong><span class="px-2 py-0.5 rounded-full ${r.visibility==='Private'?'bg-gray-200':'bg-gold-100 text-navy-900 font-semibold'}">${r.visibility}</span></div><p class="text-sm text-charcoal/85">${r.text}</p></div>`).join('')}</div>
+        `;
+      }
+      if (state.view === 'm-achievements') {
+        return `<h1 class="font-serif text-3xl font-bold text-navy-900">Achievements</h1><div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${state.badges.map(b => `<div class="rounded-2xl p-5 border ${b.earned?'bg-white border-gold-500':'bg-white/60 border-navy-900/10 opacity-65'}"><div class="font-serif text-lg font-bold text-navy-900">${b.earned?'🏆':'○'} ${b.name}</div><p class="text-xs text-charcoal/70 mt-1">${b.desc}</p></div>`).join('')}</div>`;
+      }
+      if (state.view === 'm-profile') {
+        return `<div class="bg-white rounded-2xl p-6 border border-navy-900/10 space-y-3"><h1 class="font-serif text-2xl font-bold text-navy-900">My Profile & Preferences</h1><p class="text-sm">Member: <strong>${state.member.name}</strong></p><label class="flex items-center gap-2 text-sm"><input type="checkbox" checked /> Daily reading reminders</label><label class="flex items-center gap-2 text-sm"><input type="checkbox" checked /> Collective reading milestone updates</label></div>`;
+      }
+
+      // Member Dashboard (Editorial Mockup Alignment)
+      const active = state.reading[0] || { bookId: 1, pagesRead: 0 };
+      const activeBook = state.books.find(b => b.id === active.bookId) || state.books[0];
+      const pct = Math.min(100, Math.round((active.pagesRead / activeBook.pages) * 100));
+      const todayPct = Math.min(100, Math.round((state.member.todayPages / state.member.dailyTarget) * 100));
+      return `
+        ${banner('Welcome back, '+state.member.name+'!','Ready to make progress with your reading today?','b-dash')}
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-4 border border-navy-900/10 text-center"><div class="text-2xl">📖</div><div class="font-serif text-2xl font-bold text-navy-900">${state.reading.filter(r=>r.status!=='Completed').length}</div><div class="text-xs text-charcoal/65">Books in Progress</div></div>
+          <div class="bg-white rounded-2xl p-4 border border-navy-900/10 text-center"><div class="text-2xl">🎯</div><div class="font-serif text-2xl font-bold text-navy-900">${state.member.goalCompletion}%</div><div class="text-xs text-charcoal/65">Goal Completion</div></div>
+          <div class="bg-white rounded-2xl p-4 border border-navy-900/10 text-center"><div class="text-2xl">⭐</div><div class="font-serif text-2xl font-bold text-navy-900">${state.member.badgesEarned}</div><div class="text-xs text-charcoal/65">Achievements</div></div>
+          <div class="bg-white rounded-2xl p-4 border border-navy-900/10 text-center"><div class="text-2xl">👥</div><div class="text-2xl font-bold text-navy-900">248</div><div class="text-xs">Total Community Points</div></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div class="md:col-span-7 bg-white rounded-2xl p-5 border border-navy-900/10">
+            <div class="flex justify-between text-sm font-semibold text-navy-900 mb-2"><span>Today’s Reading Goal</span><span>${state.member.todayPages} / ${state.member.dailyTarget} pages</span></div>
+            <div class="h-3 bg-cream rounded-full overflow-hidden"><div class="h-full bg-gold-500" style="width:${todayPct}%"></div></div>
+            <div class="text-xs text-charcoal/65 mt-2">${Math.max(0, state.member.dailyTarget - state.member.todayPages)} pages remaining to reach your daily goal.</div>
+          </div>
+          <div class="md:col-span-5 bg-gold-100 rounded-2xl p-5 border border-gold-500/40 flex flex-col justify-between">
+            <div><div class="text-xs font-semibold text-navy-900">Next Collective Reading</div><div class="font-serif text-lg font-bold text-navy-900">${activeBook.title}</div><div class="text-xs text-charcoal/70">${state.collective.window}</div></div>
+            <button onclick="navigate('m-collective')" class="mt-3 w-fit px-4 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-semibold">View Programme →</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-navy-900/10 flex gap-4 items-center">
+            ${coverHTML(activeBook, 'h-24 w-16')}
+            <div class="flex-1">
+              <div class="text-xs uppercase text-charcoal/60 font-semibold">Continue Reading</div>
+              <div class="font-serif text-lg font-bold text-navy-900">${activeBook.title}</div>
+              <div class="text-xs text-charcoal/70">${active.pagesRead} / ${activeBook.pages} pages (${pct}%)</div>
+              <button onclick="navigate('m-reading')" class="mt-2 px-4 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-semibold">Update Progress →</button>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-navy-900/10">
+            <div class="text-xs uppercase text-charcoal/60 font-semibold mb-3">Your Recent Achievements</div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              ${state.badges.slice(0,3).map(b => `<div class="p-2 rounded-xl bg-cream border border-gold-500/30"><div class="text-2xl">${({"First Book":"📖","7-Day Streak":"🔥","Goal Reached":"🏆"})[b.name]||"🏅"}</div><div class="text-[11px] font-semibold text-navy-900">${b.name}</div></div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminContent() {
+      if (state.view === 'a-books') {
+        return `<div class="bg-white rounded-2xl p-6 border border-navy-900/10"><h1 class="font-serif text-2xl font-bold text-navy-900 mb-4">Add Book to Library</h1><form onsubmit="addBook(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><input id="ab-t" required placeholder="Title" class="px-3 py-2 rounded-xl border text-sm" /><input id="ab-a" required placeholder="Author" class="px-3 py-2 rounded-xl border text-sm" /><input id="ab-g" required placeholder="Genre" class="px-3 py-2 rounded-xl border text-sm" /><input id="ab-p" type="number" required placeholder="Pages" class="px-3 py-2 rounded-xl border text-sm" /><input id="ab-u" required placeholder="External URL (https://...)" class="sm:col-span-2 px-3 py-2 rounded-xl border text-sm" /><button class="sm:col-span-2 py-2.5 rounded-lg bg-navy-900 text-gold-300 font-semibold text-sm">Save Book</button></form></div>`;
+      }
+      if (state.view === 'a-collective') {
+        return `<h1 class="font-serif text-2xl font-bold text-navy-900">Collective Suggestions</h1><div class="space-y-3">${state.collective.suggestions.map(s => `<div class="bg-white rounded-2xl p-4 border flex items-center justify-between"><div><div class="font-serif font-bold">${s.title}</div><div class="text-xs text-charcoal/65">${s.author} • ${s.status} • ${s.votes} votes</div></div>${s.status==='Pending'?`<button onclick="approveSug(${s.id})" class="px-3 py-1.5 rounded-lg bg-gold-500 text-navy-950 text-xs font-semibold">Approve</button>`:''}</div>`).join('')}</div>`;
+      }
+      if (state.view === 'a-members') {
+        return `<div class="bg-white rounded-2xl border overflow-hidden"><table class="w-full text-sm text-left"><thead class="bg-navy-900 text-white"><tr><th class="p-3">Member</th><th class="p-3">Role</th><th class="p-3">Joined</th></tr></thead><tbody>${state.members.map(m => `<tr class="border-t"><td class="p-3 font-medium">${m.name}</td><td class="p-3">${m.role}</td><td class="p-3 text-charcoal/65">${m.joined}</td></tr>`).join('')}</tbody></table></div>`;
+      }
+      if (state.view === 'a-settings') {
+        return `<div class="bg-white rounded-2xl p-6 border"><h1 class="font-serif text-2xl font-bold text-navy-900 mb-3">Website Settings</h1><form onsubmit="event.preventDefault();state.settings.tagline=document.getElementById('s-tag').value;state.settings.mission=document.getElementById('s-mis').value;save();render();toast('Settings saved.');" class="space-y-3"><input id="s-tag" value="${state.settings.tagline}" class="w-full px-3 py-2 rounded-xl border text-sm" /><textarea id="s-mis" rows="3" class="w-full px-3 py-2 rounded-xl border text-sm">${state.settings.mission}</textarea><button class="px-5 py-2 rounded-lg bg-navy-900 text-gold-300 text-sm font-semibold">Save</button></form></div>`;
+      }
+      return `<h1 class="font-serif text-3xl font-bold text-navy-900">Administrator Overview</h1><div class="grid grid-cols-2 lg:grid-cols-4 gap-4"><div class="bg-white rounded-2xl p-5 border"><div class="text-xs text-charcoal/60">Books</div><div class="font-serif text-3xl font-bold">${state.books.length}</div></div><div class="bg-white rounded-2xl p-5 border"><div class="text-xs text-charcoal/60">Members</div><div class="font-serif text-3xl font-bold">${state.members.length}</div></div><div class="bg-white rounded-2xl p-5 border"><div class="text-xs text-charcoal/60">Pending</div><div class="font-serif text-3xl font-bold text-gold-600">${state.collective.suggestions.filter(s=>s.status==='Pending').length}</div></div><div class="bg-white rounded-2xl p-5 border"><div class="text-xs text-charcoal/60">Reflections</div><div class="font-serif text-3xl font-bold">${state.reflections.length}</div></div></div>`;
+    }
+
+    function openBookModal(id) {
+      const b = state.books.find(x => x.id === id);
+      if (!b) return;
+      document.getElementById('book-modal-content').innerHTML = `
+        <div class="text-xs mb-4">Home › Library › <b>${b.title}</b></div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
+          <div class="sm:col-span-4">${coverHTML(b, 'h-60 w-full')}</div>
+          <div class="sm:col-span-8 space-y-3">
+            <h2 class="font-serif text-2xl font-bold text-navy-900">${b.title}</h2>
+            <div class="text-sm text-charcoal/70">${b.author}</div>
+            <p class="text-sm text-charcoal/85 leading-relaxed">${b.desc}</p>
+            <div class="grid grid-cols-3 gap-2 pt-2 text-center text-xs">
+              <div class="bg-cream p-2.5 rounded-xl"><strong>${b.pages}</strong><div class="text-charcoal/60">Pages</div></div>
+              <div class="bg-cream p-2.5 rounded-xl"><strong>${b.year}</strong><div class="text-charcoal/60">Published</div></div>
+              <div class="bg-cream p-2.5 rounded-xl"><strong>External</strong><div class="text-charcoal/60">Access</div></div>
+            </div>
+            <div class="flex gap-2 pt-2">
+              <a href="${b.linkUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-lg bg-navy-900 text-white text-sm font-semibold">Read More</a>
+              <button onclick="addToList(${b.id});closeBookModal();" class="px-5 py-2.5 rounded-lg border border-navy-900 text-navy-900 text-sm font-semibold">+ Add to Reading List</button>
+            </div>
+          </div>
+        </div>
+      `;
+      const m = document.getElementById('book-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeBookModal() { const m = document.getElementById('book-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+    function openSearchModal() { const m = document.getElementById('search-modal'); m.classList.remove('hidden'); m.classList.add('flex'); renderQuickSearch(); }
+    function closeSearchModal() { const m = document.getElementById('search-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function renderQuickSearch() {
+      const q = (document.getElementById('quick-search-input')?.value || '').toLowerCase();
+      const hits = state.books.filter(b => (b.title + b.author).toLowerCase().includes(q));
+      document.getElementById('quick-search-results').innerHTML = hits.map(b => `<button onclick="closeSearchModal();openBookModal(${b.id});" class="w-full text-left p-2.5 rounded-xl hover:bg-cream border text-sm"><strong>${b.title}</strong> <span class="text-charcoal/60">by ${b.author}</span></button>`).join('');
+    }
+
+    function addToList(bookId) {
+      if (!state.reading.some(r => r.bookId === bookId)) {
+        state.reading.push({ bookId, started: 'Dec 26, 2026', pagesRead: 0, status: 'Reading', milestone: 'Start Reading' });
+        save(); toast('Added to My Reading.');
+      } else toast('Already in My Reading.');
+    }
+    function logProgress(bookId, pages) {
+      const item = state.reading.find(r => r.bookId === bookId);
+      const book = state.books.find(b => b.id === bookId);
+      if (item && book) {
+        item.pagesRead = Math.min(book.pages, item.pagesRead + pages);
+        if (item.pagesRead >= book.pages) item.status = 'Completed';
+        state.member.todayPages += pages;
+        save(); render(); toast('Logged +' + pages + ' pages.');
+      }
+    }
+    function completeBook(bookId) {
+      const item = state.reading.find(r => r.bookId === bookId);
+      const book = state.books.find(b => b.id === bookId);
+      if (item && book) { item.pagesRead = book.pages; item.status = 'Completed'; save(); render(); toast('Marked as completed.'); }
+    }
+    function voteBook(id) { const s = state.collective.suggestions.find(x => x.id === id); if (s) { s.votes++; save(); render(); toast('Vote recorded.'); } }
+    function suggestBook(e) {
+      e.preventDefault();
+      state.collective.suggestions.push({ id: Date.now(), title: document.getElementById('pub-sug-title').value.trim(), author: document.getElementById('pub-sug-author').value.trim(), status: 'Pending', votes: 0, by: state.member.name });
+      save(); render(); toast('Suggestion submitted for admin approval.');
+    }
+    function approveSug(id) { const s = state.collective.suggestions.find(x => x.id === id); if (s) { s.status = 'Approved'; save(); render(); toast('Approved for voting.'); } }
+    function addReflection(e) {
+      e.preventDefault();
+      state.reflections.unshift({ id: Date.now(), bookTitle: document.getElementById('r-book').value, visibility: document.getElementById('r-vis').value, date: 'Dec 26, 2026', text: document.getElementById('r-text').value.trim(), comments: [] });
+      save(); render(); toast('Reflection saved.');
+    }
+    function addBook(e) {
+      e.preventDefault();
+      state.books.push({ id: Date.now(), title: document.getElementById('ab-t').value.trim(), author: document.getElementById('ab-a').value.trim(), genre: document.getElementById('ab-g').value.trim(), year: 2026, pages: parseInt(document.getElementById('ab-p').value,10)||200, color: '#0A1A33', desc: 'Added by TCRA Book Club administrator.', linkLabel: 'External Link', linkUrl: document.getElementById('ab-u').value.trim() });
+      save(); render(); toast('Book added to library.');
+    }
+
+    render();
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="features.js"></script>
+<script src="redesign.js"></script>
+<script src="pages.js"></script>
+<script src="reminders.js"></script>
+<script src="achievements.js"></script>
+<script src="moderation.js"></script>
+<script src="voting.js"></script>
+</body>
+</html>
