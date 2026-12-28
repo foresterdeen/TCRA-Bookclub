@@ -81,6 +81,6 @@
       <button onclick="stopReminder()" class="px-5 py-2.5 rounded-full border border-navy-900/30 text-sm font-semibold">Turn off</button></div>`
       : '<p>To get reminders on iPhone, add this site to your home screen and open it from there.</p>'}
     <button onclick="addToCalendar()" class="px-5 py-2.5 rounded-full border border-navy-900/30 text-sm font-semibold">Add reminder to my calendar</button>
-    <p class="text-sm">Calendar reminders work offline once saved. Change or delete them in your calendar app.</p></div>`;
+    <p class="text-sm">In your calendar, set the notification to 0 minutes before (or at time of event), then save. Calendar reminders work offline once saved. Change or delete them in your calendar app.</p></div>`;
   };
 })();
