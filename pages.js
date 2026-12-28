@@ -8,7 +8,7 @@
       ${signup ? field('a-name', 'text', 'Your name', 'maxlength="40" autocomplete="name"') : '<input id="a-name" type="hidden"/>'}
       ${field('a-mail', 'email', 'Email', 'autocomplete="email"')}
       ${field('a-pass', 'password', 'Password', signup ? 'minlength="8" autocomplete="new-password"' : 'autocomplete="current-password"')}
-      <button name="${signup ? 'up' : 'in'}" class="w-full py-3 rounded-full bg-navy-900 text-white font-semibold">${signup ? 'Create account' : 'Sign in'}</button></form>
+      <button name="${signup ? 'up' : 'in'}" class="w-full py-3 rounded-full bg-navy-900 text-white font-semibold">${signup ? 'Create account' : 'Sign in'}</button>${signup ? `<p class="text-sm text-center"><button type="button" onclick="navigate('privacy')" class="underline">Read how we use your information</button></p>` : ''}</form>
     <p class="mt-5 text-center">${signup ? 'Already a member?' : 'New here?'} <button onclick="navigate('${signup ? 'login' : 'join'}')" class="font-bold underline text-navy-900">${signup ? 'Sign in' : 'Create an account'}</button></p></section>`;
 
   const view = renderPublicView;
