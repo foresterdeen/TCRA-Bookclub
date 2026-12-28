@@ -44,14 +44,43 @@
     } catch { toast('Could not turn reminders off. Try again.'); }
   };
 
+  window.addToCalendar = () => {
+    const time = document.getElementById('remind-time').value;
+    if (!time) return toast('Choose a time first.');
+    const pad = n => String(n).padStart(2, '0');
+    const stamp = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+    const start = new Date();
+    start.setHours(...time.split(':').map(Number), 0, 0);
+    if (start < new Date()) start.setDate(start.getDate() + 1);
+    const end = new Date(start.getTime() + 15 * 60000);
+    const title = 'TCRA Book Club: time to read';
+    if (/Android/i.test(navigator.userAgent)) {
+      window.open('https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: title,
+        dates: `${stamp(start)}/${stamp(end)}`, recur: 'RRULE:FREQ=DAILY' }), '_blank', 'noopener');
+      return;
+    }
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TCRA Book Club//EN', 'BEGIN:VEVENT',
+      `UID:${Date.now()}@tcra-bookclub`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g, '')}`,
+      `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`, 'RRULE:FREQ=DAILY', `SUMMARY:${title}`,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${title}`, 'TRIGGER:PT0M', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    link.download = 'reading-reminder.ics';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
+
   const old = renderMemberContent;
   renderMemberContent = () => {
     if (state.view !== 'm-profile' || !window.tcra) return old();
     const saved = localStorage.getItem('tcraRemindAt');
     return old() + `<div class="bg-white rounded-2xl p-6 border mt-5 space-y-3"><h2 class="font-bold text-navy-900">Daily reading reminder</h2>
-    ${supported ? `<input id="remind-time" type="time" value="${/^\d\d:\d\d$/.test(saved) ? saved : '07:00'}" class="border rounded-xl p-3"/>
-      <div class="flex flex-wrap gap-2"><button onclick="saveReminder()" class="px-5 py-2.5 rounded-full bg-navy-900 text-white text-sm font-semibold">Save reminder</button>
+    <input id="remind-time" type="time" aria-label="Reminder time" value="${/^\d\d:\d\d$/.test(saved) ? saved : '07:00'}" class="border rounded-xl p-3"/>
+    ${supported ? `<div class="flex flex-wrap gap-2"><button onclick="saveReminder()" class="px-5 py-2.5 rounded-full bg-navy-900 text-white text-sm font-semibold">Save reminder</button>
       <button onclick="stopReminder()" class="px-5 py-2.5 rounded-full border border-navy-900/30 text-sm font-semibold">Turn off</button></div>`
-      : '<p>To get reminders on iPhone, add this site to your home screen and open it from there.</p>'}</div>`;
+      : '<p>To get reminders on iPhone, add this site to your home screen and open it from there.</p>'}
+    <button onclick="addToCalendar()" class="px-5 py-2.5 rounded-full border border-navy-900/30 text-sm font-semibold">Add reminder to my calendar</button>
+    <p class="text-sm">Calendar reminders work offline once saved. Change or delete them in your calendar app.</p></div>`;
   };
 })();
